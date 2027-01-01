@@ -1,0 +1,20 @@
+[Unit]
+Description=IOH Controller Monitoring & Real-Time Notification Frontend Server (Rust + Dioxus)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=andrias
+Group=andrias
+WorkingDirectory=/home/andrias/kerja/front_ioh_project
+EnvironmentFile=/home/andrias/kerja/front_ioh_project/.env
+ExecStart=/home/andrias/kerja/front_ioh_project/target/release/server
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

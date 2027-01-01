@@ -1,0 +1,10 @@
+[application]
+name = "ioh-monitor"
+default_platform = "web"
+
+[web.app]
+title = "IOH Controller Monitor"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "assets"]
